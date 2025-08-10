@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-/// メニュー画面
+// ...existing code...
 class HomeScreen extends StatelessWidget {
   final void Function(String level) onLevelSelected;
 
   const HomeScreen({Key? key, required this.onLevelSelected}) : super(key: key);
 
   // レベルリスト
-  final List<String> levels = const ['A1', 'A2', 'B1'];
+  static const List<String> levels = ['A1', 'A2', 'B1'];
 
   @override
   Widget build(BuildContext context) {
@@ -26,11 +26,15 @@ class HomeScreen extends StatelessWidget {
             const Spacer(),
             IconButton(
               icon: const Icon(Icons.notifications_none, color: Colors.black54),
-              onPressed: () {},
+              onPressed: () {
+                // TODO: Implement notification action
+              },
             ),
             IconButton(
               icon: const Icon(Icons.settings, color: Colors.black54),
-              onPressed: () {},
+              onPressed: () {
+                // TODO: Implement settings action
+              },
             ),
           ],
         ),
@@ -53,55 +57,52 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
+            // Remove Row and use Expanded directly
             Expanded(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: levels.length,
-                      separatorBuilder: (context, index) =>
-                          const SizedBox(width: 16),
-                      itemBuilder: (context, index) {
-                        return GestureDetector(
-                          onTap: () => onLevelSelected(levels[index]),
-                          child: Container(
-                            width: 110,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(16),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black12,
-                                  blurRadius: 8,
-                                  offset: Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(Icons.translate,
-                                    size: 40, color: Colors.blueGrey),
-                                const SizedBox(height: 8),
-                                Text('ドイツ語${levels[index]}',
-                                    style: const TextStyle(
-                                        fontWeight: FontWeight.bold)),
-                              ],
-                            ),
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: levels.length,
+                separatorBuilder: (context, index) => const SizedBox(width: 16),
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                    onTap: () => onLevelSelected(levels[index]),
+                    child: Container(
+                      width: 110,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 8,
+                            offset: Offset(0, 2),
                           ),
-                        );
-                      },
+                        ],
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.translate,
+                              size: 40, color: Colors.blueGrey),
+                          const SizedBox(height: 8),
+                          Text('ドイツ語${levels[index]}',
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold)),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  );
+                },
               ),
             ),
           ],
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 0, // Set the current index
+        onTap: (index) {
+          // TODO: Implement navigation logic
+        },
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'ホーム画面'),
           BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: '教材一覧'),
@@ -111,3 +112,4 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+// ...existing code...
