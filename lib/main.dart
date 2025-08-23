@@ -135,20 +135,12 @@ class _AppNavigatorState extends State<AppNavigator> {
       }
     }
 
-    // 3. 「勉強中」単語が残っていれば再出題
-    if (studyingWords.isNotEmpty) {
-      // 状態更新を次のフレームで行う
-      Future.microtask(() {
-        restartStudyingWords();
-      });
-      // ローディング表示
-      return const Center(child: CircularProgressIndicator());
-    }
-
-    // 4. 結果画面
+    // 3. 結果画面
     return ResultScreen(
       learnedWords: learnedWords,
+      studyingWords: studyingWords,
       onHome: goHome,
+      onRestart: restartStudyingWords,
     );
   }
 }
